@@ -8,6 +8,7 @@ type: "home"
 # summary: "Hướng dẫn thực hành, kiến trúc, và kinh nghiệm làm việc cho developer."
 
 ---
+##chu thich
 
 # Chào mừng đến với Blog
 
@@ -20,7 +21,6 @@ Nơi tổng hợp kiến thức và kinh nghiệm xây dựng hệ thống Web B
 Các bài viết tập trung vào kiến trúc, tối ưu hiệu năng/bảo mật, và quy trình làm việc chuyên nghiệp nhằm giúp bạn học nhanh và áp dụng ngay.
 
 ## Các chủ đề chính
-
 - Web Backend (Node.js/Express, API, Auth, caching)
 - PostgreSQL & Database design
 - Data Engineering (ETL/ELT, pipelines)

@@ -6,38 +6,95 @@ draft: false
 toc: true
 
 ---
-<!-- markdownlint-disable-next-line MD033 -->
 <img src="../images/avatar.png" alt="Profile Picture" class="about-me-image about-me-image--profile" />
-
 
 ## Giới thiệu
 
-### Họ và tên: **Nguyễn Đình Quý**
-- Là người xây dựng đường ống và đảm bảo các nguồn thông tin sạch cho hệ thống
-- là người cung cấp giải pháp kỹ thuật tận dụng sức mạnh của Data, Cloud cho các bài toán thực tế.
+**Nguyễn Đình Quý**
+
+Tôi biến mớ dữ liệu 'bẩn' lộn xộn của công ty thành nguồn thông tin 'sạch' mà ai cũng có thể dùng được ngay
+
 - Trường đại học công nghệ HUTECH, Khoa Công nghệ thông tin, chuyên ngành hệ thống thông tin — Sinh viên năm 4  
-- Chứng chỉ: **tiếng anh B1**
 
 ## Kỹ năng
-- Ngôn ngữ: Python, JavaScript, C#
-- Backend: Node.js, Express
-- Cơ sở dữ liệu: PostgreSQL, MySQL, MongoDB, Redis
-- DevOps & Công cụ: Docker, Kubernetes, Git, CI/CD (GitHub Actions, GitLab CI)
-- Khác: RESTful API, GraphQL, Testing, TDD
 
+<div class="skill-cards-container">
+  <div class="skill-card">
+    <h4>Ngôn ngữ</h4>
+    <ul>
+      <li>JavaScript & TypeScript</li>
+      <li>Python</li>
+      <li>C#</li>
+    </ul>
+  </div>
+  <div class="skill-card">
+    <h4>Backend</h4>
+    <ul>
+      <li>Node.js & Express</li>
+    </ul>
+  </div>
+  <div class="skill-card">
+    <h4>Cơ sở dữ liệu</h4>
+    <ul>
+      <li><strong>SQL:</strong> PostgreSQL, MySQL, SQL Server, SQLite</li>
+      <li><strong>NoSQL:</strong> MongoDB, Redis</li>
+    </ul>
+  </div>
+  <div class="skill-card">
+    <h4>DevOps &amp; Công cụ</h4>
+    <ul>
+      <li>Docker, Kubernetes</li>
+      <li>Git & CI/CD</li>
+    </ul>
+  </div>
+  <div class="skill-card">
+    <h4>Kiến thức khác</h4>
+    <ul>
+      <li>RESTful API, GraphQL</li>
+      <li>Testing & TDD</li>
+    </ul>
+  </div>
+  <div class="skill-card">
+    <h4>Kỹ năng mềm</h4>
+    <ul>
+      <li>Tư duy phản biện</li>
+      <li>Tự học & Thích ứng</li>
+      <li>Tư duy trừu tượng</li>
+    </ul>
+  </div>
+</div>
 
 ## Dự án tiêu biểu
 
-### Lexinus  — Là trang web học từ vựng sử dụng phương pháp Space Repetition (Lặp lại ngắt quãng).
-Công nghệ: React, Vue, Typescript, Javascript, PostgreSQL, SQLite.
-*Vai trò*: Thiết kế hệ thống, phát triển Backend API, thiết kế Database.    
-Link: <https://github.com/nguyenndinhquy/LexiGenius.git>
+**Lexinus**  
+trang web học từ vựng sử dụng phương pháp Space Repetition (Lặp lại ngắt quãng).  
+Link Tham khảo: <https://github.com/nguyenndinhquy/LexiGenius.git>
 
-### Fishing Vessel Monitoring Management System (FVMMS) la
-**Hệ thống backend (API) và cơ sở dữ liệu (Database) phục vụ khóa luận tốt nghiệp, tập trung vào việc quản lý và giám sát tàu cá.**  
-Công nghệ: Node.js, Express, PostgreSQL, [Các công nghệ khác].  
+**Fishing Vessel Monitoring Management System**
+
+- Hệ thống backend (API) và cơ sở dữ liệu (Database) phục vụ khóa luận tốt nghiệp, tập trung vào việc quản lý và giám sát tàu cá.
 *Vai trò*: Thiết kế hệ thống, phát triển Backend API, thiết kế Database.  
-Link: <https://github.com/nguyenndinhquy/vessel-tracking-system.git>
+
+Link tham khảo: <https://github.com/nguyenndinhquy/vessel-tracking-system.git>
+
+## Các chứng chỉ
+
+- Tiếng anh B1
+
+<div class="certificate-container">
+  <div class="certificate-item">
+    <img src="../images/CertifyNetworkingBasic.png" alt="Chứng chỉ Network Basic" class="certificate-image" />
+    <p class="certificate-title">Network Basic</p>
+  </div>
+  <div class="certificate-item">
+    <img src="../images/CertifyJavascriptEssensial1.png" alt="Chứng chỉ Javascript Essential 1" class="certificate-image" />
+    <p class="certificate-title">Javascript Essential 1</p>
+  </div>
+  <div class="certificate-item">
+    <img src="../images/CertifyJavascriptEssensial2.png" alt="Chứng chỉ Javascript Essential 2" class="certificate-image" />
+    <p class="certificate-title">Javascript Essential 2</p>
+  </div>
+</div>
 
 ## Liên hệ
 
