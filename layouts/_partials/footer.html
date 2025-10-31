@@ -65,19 +65,13 @@
   </div>
 </footer>
 
-{{ if .Site.IsMultiLingual }}
+{{ if hugo.IsMultilingual }}
   <div class="language-switcher">
     {{ range .Site.Languages }}
       <a href="{{ .Lang | relLangURL }}" class="{{ if eq .Lang $.Lang }}active{{ end }}">{{ .LanguageName }}</a>
     {{ end }}
   </div>
 {{ end }}
-
-<!-- The Modal -->
-<div id="myModal" class="modal">
-  <span class="modal-close">&times;</span>
-  <img class="modal-content" id="img01">
-</div>
 
 <script>
 // Get the modal
