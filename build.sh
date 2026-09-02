@@ -7,4 +7,4 @@ BASE_URL=${1}
 echo "Building site with baseURL: $BASE_URL"
 
 # Run hugo, passing the baseURL.
-hugo --minify --baseURL "$BASE_URL"
+hugo --minify --gc --cleanDestinationDir --baseURL "$BASE_URL"

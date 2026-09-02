@@ -1,104 +1,20 @@
 baseURL: "https://nguyenndinhquy.github.io/Blog/"
-defaultContentLanguage: vi
-title: "The Dev Log"
+defaultContentLanguage: en
+locale: en-US
+title: "Nguyen Dinh Quy"
 theme: "hextra"
 
-languages:
-  vi:
-    languageName: Vietnamese
-    contentDir: content
-    weight: 1
-    params:
-      description: "Blog chia sẻ Web Backend, Node.js, PostgreSQL và Data Engineering với tutorials thực chiến, ghi chú và best practices."
-    menu:
-      main:
-        - name: "Trang chủ"
-          url: "/"
-          weight: 1
-        - name: "Blog"
-          url: "/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/profile/"
-          weight: 3
-        - name: "Tìm kiếm"
-          params:
-            type: "search"
-          weight: 4
-        - name: "GitHub"
-          url: "https://github.com/nguyenndinhquy"
-          params:
-            icon: "github"
-          weight: 5
-        - name: "Chế độ sáng/tối"
-          params:
-            type: "theme-toggle"
-            label: true
-          weight: 6
-      footer:
-        - name: "Trang chủ"
-          url: "/"
-          weight: 1
-        - name: "Blog"
-          url: "/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/profile/"
-          weight: 3
-  en:
-    languageName: English
-    contentDir: content/en
-    weight: 2
-    params:
-      description: "Blog sharing Web Backend, Node.js, PostgreSQL, and Data Engineering with practical tutorials, notes, and best practices."
-    menu:
-      main:
-        - name: "Home"
-          url: "/en/"
-          weight: 1
-        - name: "Blog"
-          url: "/en/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/en/profile/"
-          weight: 3
-        - name: "Search"
-          params:
-            type: "search"
-          weight: 4
-        - name: "GitHub"
-          url: "https://github.com/nguyenndinhquy"
-          params:
-            icon: "github"
-          weight: 5
-        - name: "Theme Toggle"
-          params:
-            type: "theme-toggle"
-            label: true
-          weight: 6
-      footer:
-        - name: "Home"
-          url: "/en/"
-          weight: 1
-        - name: "Blog"
-          url: "/en/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/en/profile/"
-          weight: 3
-
 params:
-  # Blog settings
+  description: "Data Engineer portfolio — pipelines, data modeling, PostgreSQL/PostGIS, and data quality."
+
   blog:
     list:
       pageSize: 10
 
-  # Docs sidebar
   docs:
     sidebar:
       collapsed: false
 
-  # Search settings
   search:
     enable: true
     type: flexsearch
@@ -106,41 +22,78 @@ params:
       index: content
       tokenize: forward
 
-  # Social links
   social:
     github: "https://github.com/nguyenndinhquy"
     linkedin: "https://www.linkedin.com/in/nguyen-dinh-quy-3135aa295"
+    email: "quynbk2k4@gmail.com"
 
-  # Navbar settings
   navbar:
     displayTitle: true
     displayLogo: true
     logo:
       path: images/logo.svg
       dark: images/logo-dark.svg
-      link: "/"
       width: 40
       height: 20
 
-  # Page settings
   page:
-    # Enable table of contents
     toc:
       enable: true
-    # Enable breadcrumbs
     breadcrumb:
       enable: true
 
-  # Footer settings
   footer:
     width: "normal"
-    copyright: "© 2025 The Dev Log. All rights reserved."
+    tagline: "Data Engineer — pipelines, modeling, and data quality."
+    copyright: "© 2026 Nguyen Dinh Quy"
     displayCopyright: true
 
-  # Enable external link decoration
   externalLinkDecoration: true
+
+menu:
+  main:
+    - name: "Home"
+      url: "/"
+      weight: 1
+    - name: "Projects"
+      url: "/projects/"
+      weight: 2
+    - name: "Profile"
+      url: "/profile/"
+      weight: 3
+    - name: "Search"
+      params:
+        type: "search"
+      weight: 4
+    - name: "GitHub"
+      url: "https://github.com/nguyenndinhquy"
+      params:
+        icon: "github"
+      weight: 5
+    - name: "Theme Toggle"
+      params:
+        type: "theme-toggle"
+        label: true
+      weight: 6
+  footer:
+    - name: "Home"
+      url: "/"
+      weight: 1
+    - name: "Projects"
+      url: "/projects/"
+      weight: 2
+    - name: "Profile"
+      url: "/profile/"
+      weight: 3
 
 markup:
   goldmark:
     renderer:
       unsafe: true
+
+outputs:
+  home: [HTML]
+  page: [HTML]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]

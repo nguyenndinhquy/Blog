@@ -1,10 +1,35 @@
-<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start">
+{{- $context := .context | default . -}}
+{{- $disableSidebar := .disableSidebar | default false -}}
+{{- $displayPlaceholder := .displayPlaceholder | default false -}}
+
+{{- if $context.Params.sidebar.hide -}}
+  {{- $disableSidebar = true -}}
+  {{- $displayPlaceholder = false -}}
+{{- end -}}
+
+{{- $sidebarClass := "hx:md:sticky" -}}
+{{- if $disableSidebar -}}
+  {{- if $displayPlaceholder -}}
+    {{- $sidebarClass = "hx:md:hidden hx:xl:block" -}}
+  {{- else -}}
+    {{- $sidebarClass = "hx:md:hidden" -}}
+  {{- end -}}
+{{- end -}}
+
+<aside class="hextra-sidebar-container hx:flex hx:flex-col hx:print:hidden hx:md:top-16 hx:md:shrink-0 hx:md:w-64 hx:md:self-start hx:max-md:[transform:translate3d(0,-100%,0)] {{ $sidebarClass }}">
   <div class="hextra-scrollbar hx:overflow-y-auto hx:overflow-x-hidden hx:p-4 hx:grow hx:md:h-[calc(100vh-var(--navbar-height)-var(--menu-height))]">
-
-
-    <!-- Recent Posts -->
+    <ul class="hx:flex hx:flex-col hx:gap-1 hx:md:hidden">
+      {{ range site.Menus.main }}
+        {{ if and (ne .Params.type "search") (ne .Params.type "theme-toggle") (not .Params.icon) }}
+          <li>
+            <a class="hx:flex hx:rounded-sm hx:px-2 hx:py-1.5 hx:text-sm hx:text-gray-600 hx:hover:text-gray-800 hx:dark:text-gray-400 hx:dark:hover:text-gray-200" href="{{ .URL | relURL }}">{{ .Name }}</a>
+          </li>
+        {{ end }}
+      {{ end }}
+    </ul>
+    {{- if not $disableSidebar }}
     <div class="sidebar-widget">
-      <h3 class="widget-title">Recent Posts</h3>
+      <h3 class="widget-title">Recent posts</h3>
       <ul class="recent-posts">
         {{ $recent_pages := where site.RegularPages "Type" "blog" | first 5 }}
         {{ range $recent_pages }}
@@ -13,7 +38,6 @@
       </ul>
     </div>
 
-    <!-- Categories -->
     <div class="sidebar-widget">
       <h3 class="widget-title">Categories</h3>
       <ul class="category-list">
@@ -22,6 +46,6 @@
         {{ end }}
       </ul>
     </div>
-
+    {{- end }}
   </div>
 </aside>

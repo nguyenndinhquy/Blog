@@ -16,6 +16,18 @@ pnpm-lock.yaml
 resources/
 hugo_stats.json
 hugo_build.lock
+.hugo_build.lock
+
+# Local agent / browser capture (not site source)
+.grok/
+.claude/
+.claude
+.agent/
+.agent
+.playwright-mcp/
+.screenshots/
+*-desktop.png
+*-mobile.png
 
 # Build folders
 dist/
@@ -51,3 +63,6 @@ build/
 *.sqlite
 .DS_Store
 Thumbs.db
+.agent
+CLAUDE.md
+.CLAUDE

@@ -1,32 +1,40 @@
-# The Dev Log
+# Nguyen Dinh Quy — Data Engineer portfolio
 
-This repository contains the source code for "The Dev Log", a personal blog and portfolio website. This site will also feature a CV/Resume.
+English-language portfolio built with [Hugo](https://gohugo.io/) and [Hextra](https://github.com/imfing/hextra). Deployed to GitHub Pages.
 
-## 🚀 Running Locally
+## Run locally
 
-To run the blog locally, you need to have [Hugo](https://gohugo.io/) installed.
+```bash
+git clone https://github.com/nguyenndinhquy/Blog.git
+cd Blog
+git submodule update --init --recursive
+hugo server
+```
 
-1.  Clone this repository:
-    ```bash
-    git clone https://github.com/nguyenndinhquy/Blog.git
-    cd Blog
-    ```
-2.  Initialize the theme submodule:
-    ```bash
-    git submodule update --init --recursive
-    ```
-3.  Start the Hugo server:
-    ```bash
-    hugo server
-    ```
-    The site will be available at `http://localhost:1313/`.
+Open http://localhost:1313/Blog/
 
-## ✨ Features
+## Production build
 
-*   **Framework**: [Hugo](https://gohugo.io/) - A fast and flexible static site generator.
-*   **Theme**: [Hextra](https://github.com/imfing/hextra) - A modern, feature-rich, and highly customizable Hugo theme.
-*   **Deployment**: Hosted on [GitHub Pages](https://pages.github.com/).
+```bash
+./build.sh "https://nguyenndinhquy.github.io/Blog/"
+```
 
-## 📄 Content
+## Folder tree
 
-The blog content is written in Markdown and can be found in the `content/` directory.
+```
+content/
+  _index.md             # Home
+  projects/             # Case studies
+  profile/              # CV / capabilities
+static/images/          # Avatar, certificates
+assets/css/custom.css
+layouts/
+design-system/the-dev-log/
+themes/hextra/          # Theme submodule — do not edit
+```
+
+Images in Markdown use the `img` shortcode so `baseURL` stays correct:
+
+```
+{{</* img src="images/avatar.png" alt="Nguyen Dinh Quy" class="profile-hero-avatar" width="120" height="120" */>}}
+```
