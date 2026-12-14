@@ -1,0 +1,9 @@
+# Site strings (merged with the Hextra theme's i18n/en.yaml)
+skipToContent: "Skip to content"
+readCaseStudy: "Read case study"
+role: "Role"
+switchToDark: "Switch to dark theme"
+switchToLight: "Switch to light theme"
+footerTagline: "Data Engineer — pipelines, modeling, and data quality."
+cvDownload: "Download PDF"
+cvPrintHint: "Tip: choose “Save as PDF” in the print dialog."

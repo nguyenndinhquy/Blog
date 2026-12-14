@@ -1,0 +1,27 @@
+{{- /*
+  One-click theme toggle (overrides Hextra's dropdown).
+  Click switches light <-> dark immediately; click again switches back.
+  The choice is saved in localStorage["color-theme"], which Hextra's head script reads on load.
+  Behaviour lives in layouts/_partials/footer.html.
+*/ -}}
+{{- $hideLabel := .hideLabel -}}
+{{- $iconHeight := .iconHeight | default 20 -}}
+<button
+  type="button"
+  class="site-theme-toggle"
+  data-label-to-dark="{{ T "switchToDark" }}"
+  data-label-to-light="{{ T "switchToLight" }}"
+  aria-label="{{ T "switchToDark" }}"
+  title="{{ T "switchToDark" }}"
+>
+  <span class="site-theme-toggle-icon site-theme-toggle-icon--sun" aria-hidden="true">
+    {{- partial "utils/icon.html" (dict "name" "sun" "attributes" (printf "height=%d" $iconHeight)) -}}
+  </span>
+  <span class="site-theme-toggle-icon site-theme-toggle-icon--moon" aria-hidden="true">
+    {{- partial "utils/icon.html" (dict "name" "moon" "attributes" (printf "height=%d" $iconHeight)) -}}
+  </span>
+  {{- if not $hideLabel }}
+    <span class="site-theme-toggle-label site-theme-toggle-label--light">{{ T "light" }}</span>
+    <span class="site-theme-toggle-label site-theme-toggle-label--dark">{{ T "dark" }}</span>
+  {{- end }}
+</button>

@@ -56,16 +56,14 @@ The dashboard asks two different questions:
 1. **Operations:** where is this vessel *now*, is it inside a zone — latest point + spatial join.
 2. **Stats:** hours-in-zone by week, fleet distance, density on a grid — should not scan raw `vessel_position` every time.
 
-Design direction: keep OLTP/PostGIS for (1); build derived tables for (2) — `daily_vessel_stats`, `zone_incident`. That is the seed of a mart. Not a finished dbt project; it is the boundary you need before pulling in a warehouse.
+Design: keep OLTP/PostGIS for (1); build derived tables for (2) — `daily_vessel_stats`, `zone_incident`. That is the seed of a mart, and the boundary that makes a later dbt layer or cloud warehouse a clean addition rather than a rewrite.
 
-## Schema backlog
+## Next steps
 
 - Time partitioning once the point table is large enough
 - SCD for vessel owners / registry
 - Automated tests: SRID, null geom, inland points that should not exist
 - Stable mart views for the stats dashboard
-
-These are Data Engineer backlog, not shipped features.
 
 <div class="case-links">
   <a class="btn-primary" href='{{< relref "nautilus" >}}'>← Nautilus pipeline</a>

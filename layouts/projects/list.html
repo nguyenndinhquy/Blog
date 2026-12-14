@@ -17,11 +17,9 @@
               <h2 class="project-card-title">{{ .Title }}</h2>
               <p class="project-card-desc">{{ .Params.summary | default .Summary }}</p>
               {{ with .Params.role }}
-                <p class="project-card-role"><strong>Role:</strong> {{ . }}</p>
+                <p class="project-card-role"><strong>{{ T "role" }}:</strong> {{ . }}</p>
               {{ end }}
-              <a href="{{ .RelPermalink }}" class="project-card-link">
-                Read case study
-              </a>
+              <a href="{{ .RelPermalink }}" class="project-card-link">{{ T "readCaseStudy" }}</a>
             </article>
           {{ end }}
         </div>

@@ -9,7 +9,7 @@ weight: 3
 toc: true
 ---
 
-Lexinus is a vocabulary web app using **spaced repetition**. It is not a warehouse. It still belongs here because the product turns on *review events* and *schedule state*, not just vocabulary CRUD.
+Lexinus is a vocabulary web app using **spaced repetition**. It belongs in a data portfolio because the product runs on *review events* and *schedule state*, not just vocabulary CRUD.
 
 ## The data problem
 
@@ -31,13 +31,13 @@ Schedule state is a separate table, updated after each event. Do not overwrite o
 
 - There is an ingest (user behavior) → transform (interval update) → serve (due-card queue) loop.
 - Grain and append-only are the same discipline as vessel telemetry, different domain.
-- The product is small enough to finish. It does not pretend to be a lakehouse.
+- The scope is deliberately small, so the model could be finished end to end.
 
-## Limits — stated plainly
+## Scope
 
-Lexinus is a learning product, not a company-scale pipeline. No orchestrator, no warehouse, no SLA. GitHub modules may still be private. The value is the **event model**, not the stack.
+Lexinus is a personal product, so it runs without an orchestrator or a warehouse. The focus is the **event model**: because events are append-only, the same table can later feed an analytics layer without changes to the app.
 
-Nautilus is the Data Engineer spine. Lexinus shows the same grain/event thinking on a data product.
+Nautilus is the main Data Engineering project; Lexinus shows the same grain and event thinking in a different domain.
 
 <div class="case-links">
   <a class="btn-secondary" href='{{< relref "nautilus" >}}'>Nautilus — main thread →</a>

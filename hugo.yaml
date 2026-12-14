@@ -1,12 +1,10 @@
 baseURL: "https://nguyenndinhquy.github.io/Blog/"
 defaultContentLanguage: en
-locale: en-US
+defaultContentLanguageInSubdir: false
 title: "Nguyen Dinh Quy"
 theme: "hextra"
 
 params:
-  description: "Data Engineer portfolio — pipelines, data modeling, PostgreSQL/PostGIS, and data quality."
-
   blog:
     list:
       pageSize: 10
@@ -16,7 +14,7 @@ params:
       collapsed: false
 
   search:
-    enable: true
+    enable: false
     type: flexsearch
     flexsearch:
       index: content
@@ -33,8 +31,8 @@ params:
     logo:
       path: images/logo.svg
       dark: images/logo-dark.svg
-      width: 40
-      height: 20
+      width: 28
+      height: 28
 
   page:
     toc:
@@ -44,47 +42,106 @@ params:
 
   footer:
     width: "normal"
-    tagline: "Data Engineer — pipelines, modeling, and data quality."
     copyright: "© 2026 Nguyen Dinh Quy"
     displayCopyright: true
 
   externalLinkDecoration: true
 
-menu:
-  main:
-    - name: "Home"
-      url: "/"
-      weight: 1
-    - name: "Projects"
-      url: "/projects/"
-      weight: 2
-    - name: "Profile"
-      url: "/profile/"
-      weight: 3
-    - name: "Search"
-      params:
-        type: "search"
-      weight: 4
-    - name: "GitHub"
-      url: "https://github.com/nguyenndinhquy"
-      params:
-        icon: "github"
-      weight: 5
-    - name: "Theme Toggle"
-      params:
-        type: "theme-toggle"
-        label: true
-      weight: 6
-  footer:
-    - name: "Home"
-      url: "/"
-      weight: 1
-    - name: "Projects"
-      url: "/projects/"
-      weight: 2
-    - name: "Profile"
-      url: "/profile/"
-      weight: 3
+languages:
+  en:
+    languageName: "English"
+    languageCode: "en-US"
+    weight: 1
+    title: "Nguyen Dinh Quy"
+    params:
+      description: "Data Engineer portfolio — pipelines, data modeling, PostgreSQL/PostGIS, and data quality."
+    menus:
+        main:
+          - name: "Home"
+            pageRef: "/"
+            weight: 1
+          - name: "Projects"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Profile"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+          - name: "GitHub"
+            url: "https://github.com/nguyenndinhquy"
+            params:
+              icon: "github"
+            weight: 5
+          - name: "Language"
+            params:
+              type: "language-switch"
+            weight: 6
+          - name: "Theme"
+            params:
+              type: "theme-toggle"
+            weight: 7
+        footer:
+          - name: "Home"
+            pageRef: "/"
+            weight: 1
+          - name: "Projects"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Profile"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+  vi:
+    languageName: "Tiếng Việt"
+    languageCode: "vi-VN"
+    weight: 2
+    title: "Nguyễn Đình Quý"
+    params:
+      description: "Portfolio Data Engineer — pipeline dữ liệu, mô hình dữ liệu, PostgreSQL/PostGIS và chất lượng dữ liệu."
+    menus:
+        main:
+          - name: "Trang chủ"
+            pageRef: "/"
+            weight: 1
+          - name: "Dự án"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Hồ sơ"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+          - name: "GitHub"
+            url: "https://github.com/nguyenndinhquy"
+            params:
+              icon: "github"
+            weight: 5
+          - name: "Ngôn ngữ"
+            params:
+              type: "language-switch"
+            weight: 6
+          - name: "Giao diện"
+            params:
+              type: "theme-toggle"
+            weight: 7
+        footer:
+          - name: "Trang chủ"
+            pageRef: "/"
+            weight: 1
+          - name: "Dự án"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Hồ sơ"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
 
 markup:
   goldmark:

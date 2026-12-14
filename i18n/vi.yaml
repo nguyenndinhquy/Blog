@@ -1,0 +1,9 @@
+# Chuỗi giao diện (gộp với i18n/vi.yaml của theme Hextra)
+skipToContent: "Bỏ qua, đến nội dung chính"
+readCaseStudy: "Xem chi tiết dự án"
+role: "Vai trò"
+switchToDark: "Chuyển sang giao diện tối"
+switchToLight: "Chuyển sang giao diện sáng"
+footerTagline: "Data Engineer — pipeline, mô hình dữ liệu và chất lượng dữ liệu."
+cvDownload: "Tải PDF"
+cvPrintHint: "Mẹo: chọn “Lưu dưới dạng PDF” trong hộp thoại in."

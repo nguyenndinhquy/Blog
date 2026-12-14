@@ -19,15 +19,13 @@
           {{ end }}
           <span class="footer-site-title">{{ $.Site.Title }}</span>
         </a>
-        {{ with .Site.Params.footer.tagline }}
-          <p class="footer-tagline">{{ . }}</p>
-        {{ end }}
+        <p class="footer-tagline">{{ T "footerTagline" }}</p>
       </div>
 
       {{ if .Site.Menus.footer }}
         <nav class="footer-links" aria-label="Footer navigation">
           {{ range .Site.Menus.footer }}
-            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+            <a href="{{ .URL }}">{{ .Name }}</a>
           {{ end }}
         </nav>
       {{ end }}
@@ -68,6 +66,56 @@
 </footer>
 
 <script>
+/* One-click theme toggle: light <-> dark. See layouts/_partials/theme-toggle.html. */
+(function () {
+  var buttons = document.querySelectorAll(".site-theme-toggle");
+  if (!buttons.length) return;
+
+  function current() {
+    return document.documentElement.classList.contains("dark") ? "dark" : "light";
+  }
+
+  function sync() {
+    var next = current() === "dark" ? "light" : "dark";
+    buttons.forEach(function (btn) {
+      var label = next === "dark" ? btn.dataset.labelToDark : btn.dataset.labelToLight;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", current() === "dark" ? "true" : "false");
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      document.documentElement.classList.add("theme-switching");
+      if (typeof setTheme === "function") {
+        setTheme(next);
+      } else {
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(next);
+        document.documentElement.style.colorScheme = next;
+      }
+      localStorage.setItem("color-theme", next);
+      sync();
+      btn.classList.remove("is-spinning");
+      void btn.offsetWidth; /* restart the icon animation on every click */
+      btn.classList.add("is-spinning");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("theme-switching");
+      }, 300);
+    });
+  });
+
+  /* Follow the OS setting until the visitor picks a theme. */
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+    var saved = localStorage.getItem("color-theme");
+    if (saved !== "light" && saved !== "dark") window.setTimeout(sync, 0);
+  });
+
+  sync();
+})();
+
 (function () {
   var modal = document.getElementById("myModal");
   var modalImg = document.getElementById("img01");

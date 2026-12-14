@@ -22,7 +22,7 @@ Ingest has to be its own layer: receive → clean → store in a spatially query
 ## Data flow
 
 ```mermaid
-graph TD
+graph LR
     A[VMS-Virtual / NMEA signal] -->|UDP| B[FVMMS-ETL]
     B -->|clean data| C[(PostgreSQL / PostGIS)]
     C -->|spatial query| D[Nautilus Backend]
@@ -46,15 +46,16 @@ graph TD
 
 **UDP/NMEA is the real source shape.** At-sea VMS does not post REST JSON. Parsing sentences and out-of-order packets is the job. Do not assume each request is a clean event.
 
-**Docker and GitHub Actions.** The database plus PostGIS must be reproducible. Not Kubernetes.
+**Docker and GitHub Actions.** The database and PostGIS extensions run in containers, so every environment is reproducible from one command.
 
-## What is in progress, what is not claimed
+## Status
 
-In progress: storage model, ETL flow, APIs for maps and alerts, module split (docs hub / backend / mobile / dashboard).
+Thesis project in active development, due January 2027.
 
-Not claimed as done: realtime SLAs, production volume, automated data tests, Airflow-style orchestration, stats marts separate from OLTP. Those show up in the [PostGIS schema]({{< relref "fvmms-schema" >}}) case as design direction, not as a 24/7 production system.
+- **Built:** storage model, ETL flow, APIs for maps and alerts, module split (docs hub / backend / mobile / dashboard).
+- **Next:** automated data tests, scheduled orchestration, and stats marts separate from OLTP — designed in the [PostGIS schema]({{< relref "fvmms-schema" >}}) case study.
 
-## What carries into Data Engineering
+## Key takeaways
 
 - Freeze the grain of a “vessel point” before writing the API.
 - Device data is dirty. That is why the pipeline exists.

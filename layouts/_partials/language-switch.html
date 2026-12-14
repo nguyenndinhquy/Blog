@@ -1,0 +1,20 @@
+{{- /*
+  One-click language switch (overrides Hextra's dropdown).
+  Links to the same page in the other language, or that language's home page.
+*/ -}}
+{{- $page := .context -}}
+{{- if hugo.IsMultilingual -}}
+  <div class="site-lang-switch" role="group" aria-label="{{ T "changeLanguage" }}">
+    {{- range site.Languages -}}
+      {{- $link := partial "utils/lang-link" (dict "lang" .Lang "context" $page) -}}
+      {{- $current := eq .Lang site.Language.Lang -}}
+      <a
+        href="{{ $link }}"
+        hreflang="{{ .Lang }}"
+        lang="{{ .Lang }}"
+        title="{{ .LanguageName }}"
+        {{ if $current }}aria-current="true" class="is-current"{{ end }}
+      >{{ upper .Lang }}</a>
+    {{- end -}}
+  </div>
+{{- end -}}
