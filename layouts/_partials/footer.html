@@ -8,7 +8,7 @@
   <div class="footer-inner hextra-max-page-width hx:mx-auto hx:px-4 sm:hx:px-6 lg:hx:px-8">
     <div class="footer-main">
       <div class="footer-branding">
-        <a href="{{ $.Site.BaseURL }}" class="footer-logo-link">
+        <a href="{{ $.Site.Home.RelPermalink }}" class="footer-logo-link">
           {{ with .Site.Params.navbar.logo }}
             {{ if and .path .dark }}
               <img src="{{ .path | relURL }}" alt="{{ $.Site.Title }} Logo" class="footer-logo footer-logo--light" />
@@ -19,15 +19,13 @@
           {{ end }}
           <span class="footer-site-title">{{ $.Site.Title }}</span>
         </a>
-        {{ with .Site.Params.footer.tagline }}
-          <p class="footer-tagline">{{ . }}</p>
-        {{ end }}
+        <p class="footer-tagline">{{ T "footerTagline" }}</p>
       </div>
 
       {{ if .Site.Menus.footer }}
         <nav class="footer-links" aria-label="Footer navigation">
           {{ range .Site.Menus.footer }}
-            <a href="{{ .URL | relURL }}">{{ .Name }}</a>
+            <a href="{{ .URL }}">{{ .Name }}</a>
           {{ end }}
         </nav>
       {{ end }}
@@ -56,49 +54,114 @@
 
     <hr class="footer-divider" />
     <div class="footer-bottom">
-      {{ with .Site.Params.footer.copyright }}
-        {{ . | safeHTML }}
-      {{ else }}
-        {{ printf "© %s %s. All rights reserved." (now.Format "2006") .Site.Title | safeHTML }}
-      {{ end }}
+      <span>
+        {{ with .Site.Params.footer.copyright }}
+          {{ . | safeHTML }}
+        {{ else }}
+          {{ printf "© %s %s. All rights reserved." (now.Format "2006") .Site.Title | safeHTML }}
+        {{ end }}
+      </span>
     </div>
   </div>
 </footer>
 
-{{ if hugo.IsMultilingual }}
-  <div class="language-switcher">
-    {{ range .Site.Languages }}
-      <a href="{{ .Lang | relLangURL }}" class="{{ if eq .Lang $.Lang }}active{{ end }}">{{ .LanguageName }}</a>
-    {{ end }}
-  </div>
-{{ end }}
-
 <script>
-// Get the modal
-var modal = document.getElementById("myModal");
+/* One-click theme toggle: light <-> dark. See layouts/_partials/theme-toggle.html. */
+(function () {
+  var buttons = document.querySelectorAll(".site-theme-toggle");
+  if (!buttons.length) return;
 
-// Get the image and insert it inside the modal - use its "alt" text as a caption
-var modalImg = document.getElementById("img01");
-var images = document.getElementsByClassName("certificate-image");
-for (var i = 0; i < images.length; i++) {
-  images[i].onclick = function(){
+  function current() {
+    return document.documentElement.classList.contains("dark") ? "dark" : "light";
+  }
+
+  function sync() {
+    var next = current() === "dark" ? "light" : "dark";
+    buttons.forEach(function (btn) {
+      var label = next === "dark" ? btn.dataset.labelToDark : btn.dataset.labelToLight;
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", current() === "dark" ? "true" : "false");
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      document.documentElement.classList.add("theme-switching");
+      if (typeof setTheme === "function") {
+        setTheme(next);
+      } else {
+        document.documentElement.classList.remove("light", "dark");
+        document.documentElement.classList.add(next);
+        document.documentElement.style.colorScheme = next;
+      }
+      localStorage.setItem("color-theme", next);
+      sync();
+      btn.classList.remove("is-spinning");
+      void btn.offsetWidth; /* restart the icon animation on every click */
+      btn.classList.add("is-spinning");
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("theme-switching");
+      }, 300);
+    });
+  });
+
+  /* Follow the OS setting until the visitor picks a theme. */
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+    var saved = localStorage.getItem("color-theme");
+    if (saved !== "light" && saved !== "dark") window.setTimeout(sync, 0);
+  });
+
+  sync();
+})();
+
+(function () {
+  var modal = document.getElementById("myModal");
+  var modalImg = document.getElementById("img01");
+  if (!modal || !modalImg) return;
+
+  var lastFocus = null;
+
+  function openModal(src, alt) {
+    lastFocus = document.activeElement;
     modal.style.display = "block";
-    modalImg.src = this.src;
+    modalImg.src = src;
+    modalImg.alt = alt || "";
+    var closeBtn = modal.querySelector(".modal-close");
+    if (closeBtn) closeBtn.focus();
   }
-}
 
-// Get the <span> element that closes the modal
-var span = document.getElementsByClassName("modal-close")[0];
-
-// When the user clicks on <span> (x), close the modal
-span.onclick = function() {
-  modal.style.display = "none";
-}
-
-// When the user clicks anywhere outside of the modal content, close it
-window.onclick = function(event) {
-  if (event.target == modal) {
+  function closeModal() {
     modal.style.display = "none";
+    modalImg.src = "";
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
   }
-}
+
+  var images = document.getElementsByClassName("certificate-image");
+  for (var i = 0; i < images.length; i++) {
+    images[i].addEventListener("click", function () {
+      openModal(this.src, this.alt);
+    });
+    images[i].addEventListener("keydown", function (event) {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openModal(this.src, this.alt);
+      }
+    });
+  }
+
+  var closeBtn = modal.querySelector(".modal-close");
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+
+  modal.addEventListener("click", function (event) {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && modal.style.display === "block") {
+      closeModal();
+    }
+  });
+})();
 </script>

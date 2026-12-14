@@ -1,146 +1,156 @@
 baseURL: "https://nguyenndinhquy.github.io/Blog/"
-defaultContentLanguage: vi
-title: "The Dev Log"
+defaultContentLanguage: en
+defaultContentLanguageInSubdir: false
+title: "Nguyen Dinh Quy"
 theme: "hextra"
 
-languages:
-  vi:
-    languageName: Vietnamese
-    contentDir: content
-    weight: 1
-    params:
-      description: "Blog chia sẻ Web Backend, Node.js, PostgreSQL và Data Engineering với tutorials thực chiến, ghi chú và best practices."
-    menu:
-      main:
-        - name: "Trang chủ"
-          url: "/"
-          weight: 1
-        - name: "Blog"
-          url: "/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/profile/"
-          weight: 3
-        - name: "Tìm kiếm"
-          params:
-            type: "search"
-          weight: 4
-        - name: "GitHub"
-          url: "https://github.com/nguyenndinhquy"
-          params:
-            icon: "github"
-          weight: 5
-        - name: "Chế độ sáng/tối"
-          params:
-            type: "theme-toggle"
-            label: true
-          weight: 6
-      footer:
-        - name: "Trang chủ"
-          url: "/"
-          weight: 1
-        - name: "Blog"
-          url: "/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/profile/"
-          weight: 3
-  en:
-    languageName: English
-    contentDir: content/en
-    weight: 2
-    params:
-      description: "Blog sharing Web Backend, Node.js, PostgreSQL, and Data Engineering with practical tutorials, notes, and best practices."
-    menu:
-      main:
-        - name: "Home"
-          url: "/en/"
-          weight: 1
-        - name: "Blog"
-          url: "/en/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/en/profile/"
-          weight: 3
-        - name: "Search"
-          params:
-            type: "search"
-          weight: 4
-        - name: "GitHub"
-          url: "https://github.com/nguyenndinhquy"
-          params:
-            icon: "github"
-          weight: 5
-        - name: "Theme Toggle"
-          params:
-            type: "theme-toggle"
-            label: true
-          weight: 6
-      footer:
-        - name: "Home"
-          url: "/en/"
-          weight: 1
-        - name: "Blog"
-          url: "/en/blog/"
-          weight: 2
-        - name: "Profile"
-          url: "/en/profile/"
-          weight: 3
-
 params:
-  # Blog settings
   blog:
     list:
       pageSize: 10
 
-  # Docs sidebar
   docs:
     sidebar:
       collapsed: false
 
-  # Search settings
   search:
-    enable: true
+    enable: false
     type: flexsearch
     flexsearch:
       index: content
       tokenize: forward
 
-  # Social links
   social:
     github: "https://github.com/nguyenndinhquy"
     linkedin: "https://www.linkedin.com/in/nguyen-dinh-quy-3135aa295"
+    email: "quynbk2k4@gmail.com"
 
-  # Navbar settings
   navbar:
     displayTitle: true
     displayLogo: true
     logo:
       path: images/logo.svg
       dark: images/logo-dark.svg
-      link: "/"
-      width: 40
-      height: 20
+      width: 28
+      height: 28
 
-  # Page settings
   page:
-    # Enable table of contents
     toc:
       enable: true
-    # Enable breadcrumbs
     breadcrumb:
       enable: true
 
-  # Footer settings
   footer:
     width: "normal"
-    copyright: "© 2025 The Dev Log. All rights reserved."
+    copyright: "© 2026 Nguyen Dinh Quy"
     displayCopyright: true
 
-  # Enable external link decoration
   externalLinkDecoration: true
+
+languages:
+  en:
+    languageName: "English"
+    languageCode: "en-US"
+    weight: 1
+    title: "Nguyen Dinh Quy"
+    params:
+      description: "Data Engineer portfolio — pipelines, data modeling, PostgreSQL/PostGIS, and data quality."
+    menus:
+        main:
+          - name: "Home"
+            pageRef: "/"
+            weight: 1
+          - name: "Projects"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Profile"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+          - name: "GitHub"
+            url: "https://github.com/nguyenndinhquy"
+            params:
+              icon: "github"
+            weight: 5
+          - name: "Language"
+            params:
+              type: "language-switch"
+            weight: 6
+          - name: "Theme"
+            params:
+              type: "theme-toggle"
+            weight: 7
+        footer:
+          - name: "Home"
+            pageRef: "/"
+            weight: 1
+          - name: "Projects"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Profile"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+  vi:
+    languageName: "Tiếng Việt"
+    languageCode: "vi-VN"
+    weight: 2
+    title: "Nguyễn Đình Quý"
+    params:
+      description: "Portfolio Data Engineer — pipeline dữ liệu, mô hình dữ liệu, PostgreSQL/PostGIS và chất lượng dữ liệu."
+    menus:
+        main:
+          - name: "Trang chủ"
+            pageRef: "/"
+            weight: 1
+          - name: "Dự án"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Hồ sơ"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
+          - name: "GitHub"
+            url: "https://github.com/nguyenndinhquy"
+            params:
+              icon: "github"
+            weight: 5
+          - name: "Ngôn ngữ"
+            params:
+              type: "language-switch"
+            weight: 6
+          - name: "Giao diện"
+            params:
+              type: "theme-toggle"
+            weight: 7
+        footer:
+          - name: "Trang chủ"
+            pageRef: "/"
+            weight: 1
+          - name: "Dự án"
+            pageRef: "/projects"
+            weight: 2
+          - name: "Hồ sơ"
+            pageRef: "/profile"
+            weight: 3
+          - name: "CV"
+            pageRef: "/cv"
+            weight: 4
 
 markup:
   goldmark:
     renderer:
       unsafe: true
+
+outputs:
+  home: [HTML]
+  page: [HTML]
+  section: [HTML]
+  taxonomy: [HTML]
+  term: [HTML]

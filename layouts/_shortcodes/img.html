@@ -1,0 +1,10 @@
+{{- $src := .Get "src" | relURL -}}
+<img src="{{ $src }}"
+  {{- with .Get "alt" }} alt="{{ . }}"{{ end -}}
+  {{- with .Get "class" }} class="{{ . }}"{{ end -}}
+  {{- with .Get "width" }} width="{{ . }}"{{ end -}}
+  {{- with .Get "height" }} height="{{ . }}"{{ end -}}
+  {{- with .Get "loading" }} loading="{{ . }}"{{ end -}}
+  {{- with .Get "decoding" }} decoding="{{ . }}"{{ end -}}
+  {{- with .Get "tabindex" }} tabindex="{{ . }}"{{ end -}}
+>

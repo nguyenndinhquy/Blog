@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Lang }}" dir="{{ .Language.Direction | default `ltr` }}">
+  {{- partial "head.html" . -}}
+  <body>
+    <a class="skip-link" href="#main-content">{{ T "skipToContent" }}</a>
+    {{- partial "banner.html" . -}}
+    {{- partial "navbar.html" . -}}
+    <div id="main-content" tabindex="-1">
+      {{- block "main" . }}{{ end -}}
+    </div>
+    {{- if or (eq .Site.Params.footer.enable nil) (.Site.Params.footer.enable) }}
+      {{ partial "footer.html" . }}
+    {{ end }}
+    {{ partial "scripts.html" . }}
+  </body>
+</html>

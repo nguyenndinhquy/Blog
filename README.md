@@ -1,32 +1,50 @@
-# The Dev Log
+# Nguyen Dinh Quy — Data Engineer portfolio
 
-This repository contains the source code for "The Dev Log", a personal blog and portfolio website. This site will also feature a CV/Resume.
+Bilingual (English + Vietnamese) portfolio built with [Hugo](https://gohugo.io/) and [Hextra](https://github.com/imfing/hextra). Deployed to GitHub Pages.
 
-## 🚀 Running Locally
+## Run locally
 
-To run the blog locally, you need to have [Hugo](https://gohugo.io/) installed.
+```bash
+git clone https://github.com/nguyenndinhquy/Blog.git
+cd Blog
+git submodule update --init --recursive
+hugo server
+```
 
-1.  Clone this repository:
-    ```bash
-    git clone https://github.com/nguyenndinhquy/Blog.git
-    cd Blog
-    ```
-2.  Initialize the theme submodule:
-    ```bash
-    git submodule update --init --recursive
-    ```
-3.  Start the Hugo server:
-    ```bash
-    hugo server
-    ```
-    The site will be available at `http://localhost:1313/`.
+Open http://localhost:1313/Blog/ (English) or http://localhost:1313/Blog/vi/ (Vietnamese).
 
-## ✨ Features
+## Production build
 
-*   **Framework**: [Hugo](https://gohugo.io/) - A fast and flexible static site generator.
-*   **Theme**: [Hextra](https://github.com/imfing/hextra) - A modern, feature-rich, and highly customizable Hugo theme.
-*   **Deployment**: Hosted on [GitHub Pages](https://pages.github.com/).
+```bash
+./build.sh "https://nguyenndinhquy.github.io/Blog/"
+```
 
-## 📄 Content
+## Folder tree
 
-The blog content is written in Markdown and can be found in the `content/` directory.
+```
+content/
+  _index.md             # Home (English); _index.vi.md is the Vietnamese twin
+  projects/             # Case studies (*.md + *.vi.md)
+  profile/              # Profile: about, skills, education
+  cv/                   # One-page CV, printable to PDF
+i18n/                   # UI strings (en.yaml, vi.yaml)
+static/images/          # Avatar, logo, certificates
+assets/css/custom.css
+layouts/
+design-system/the-dev-log/
+themes/hextra/          # Theme submodule — do not edit
+```
+
+Images in Markdown use the `img` shortcode so `baseURL` stays correct:
+
+```
+{{</* img src="images/avatar.png" alt="Nguyen Dinh Quy" class="profile-hero-avatar" width="120" height="120" */>}}
+```
+
+## Languages
+
+English is the default and lives at the site root; Vietnamese lives under `/vi/`. Every page has a twin file with a `.vi.md` suffix. When you change a page, update its twin so both languages say the same thing. Menus and site titles per language are in `hugo.yaml` under `languages:`.
+
+## CV as PDF
+
+Open `/cv/` (or `/vi/cv/`) and click **Download PDF**. The print stylesheet hides the navigation and lays the CV out on A4; choose “Save as PDF” in the print dialog.
